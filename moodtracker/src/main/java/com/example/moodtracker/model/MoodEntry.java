@@ -15,6 +15,7 @@ public class MoodEntry {
     private Long id;
 
     private String mood;
+    private String energyLevel;
     private String note;
     private LocalDate date;
 
@@ -31,6 +32,14 @@ public class MoodEntry {
 
     public void setMood(String mood) {
         this.mood = mood;
+    }
+
+    public String getEnergyLevel() {
+        return energyLevel;
+    }
+
+    public void setEnergyLevel(String energyLevel) {
+        this.energyLevel = energyLevel;
     }
 
     public String getNote() {

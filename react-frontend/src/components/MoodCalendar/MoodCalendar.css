@@ -1,0 +1,212 @@
+/* ================================
+   Mood Calendar
+================================ */
+
+.calendar-section {
+  width: 100%;
+  margin: 0;
+  padding: 15px;
+  box-sizing: border-box;
+}
+
+
+/* ================================
+   Calendar Navigation
+================================ */
+
+.calendar-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.calendar-navigation h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: #3f6f4f;
+  text-align: center;
+}
+
+.calendar-navigation button {
+  padding: 7px 11px;
+  border: none;
+  border-radius: 7px;
+  background-color: #dfeadd;
+  color: #3f6f4f;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.calendar-navigation button:hover {
+  background-color: #cbdcc7;
+}
+
+
+/* ================================
+   Calendar
+================================ */
+
+.calendar {
+  width: 100%;
+  border: 1px solid #cfd8c8;
+  border-radius: 10px;
+  overflow: hidden;
+  background-color: #fffdf4;
+}
+
+
+/* Weekdays */
+
+.weekday-row {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+
+  background-color: #e8f0e3;
+
+  border-bottom: 1px solid #cfd8c8;
+}
+
+.weekday-row div {
+  text-align: center;
+  font-weight: 600;
+  font-size: 12px;
+  color: #3f6f4f;
+  padding: 8px 2px;
+}
+
+
+/* Calendar grid */
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+
+/* Calendar cells */
+
+.calendar-cell {
+  min-height: 70px;
+
+  border-right: 1px solid #dfe5dc;
+  border-bottom: 1px solid #dfe5dc;
+
+  padding: 5px;
+
+  position: relative;
+
+  background-color: #fffdf4;
+
+  box-sizing: border-box;
+}
+
+.calendar-cell:nth-child(7n) {
+  border-right: none;
+}
+
+.empty-cell {
+  background-color: #f7f6ee;
+}
+
+
+/* Day number */
+
+.day-number {
+  font-weight: 600;
+  font-size: 12px;
+  color: #49644e;
+}
+
+
+/* ================================
+   Mood Display
+================================ */
+
+.mood-display {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  margin-top: 7px;
+}
+
+.mood-emoji {
+  font-size: 27px;
+}
+
+
+/* ================================
+   Mood Backgrounds
+================================ */
+
+.calendar-cell:has(.mood-emoji) {
+  background-color: #edf4e8;
+}
+
+
+/* ================================
+   Mood Legend
+================================ */
+
+.mood-legend {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+
+  gap: 10px;
+
+  margin-top: 12px;
+  padding: 10px;
+
+  background-color: #f5f1df;
+
+  border-radius: 8px;
+
+  color: #49644e;
+
+  font-size: 12px;
+}
+
+
+/* ================================
+   Smaller Screens
+================================ */
+
+@media (max-width: 700px) {
+
+  .calendar-section {
+    padding: 5px;
+  }
+
+  .calendar-navigation h2 {
+    font-size: 18px;
+  }
+
+  .calendar-navigation button {
+    padding: 6px 8px;
+    font-size: 11px;
+  }
+
+  .calendar-cell {
+    min-height: 55px;
+    padding: 3px;
+  }
+
+  .mood-emoji {
+    font-size: 22px;
+  }
+
+  .weekday-row div {
+    font-size: 10px;
+    padding: 6px 1px;
+  }
+
+  .mood-legend {
+    gap: 6px;
+    font-size: 10px;
+  }
+}
