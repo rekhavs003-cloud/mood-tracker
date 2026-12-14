@@ -47,4 +47,32 @@ public class UserController {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body("Account created successfully.");
     }
+    @PostMapping("/login")
+    public ResponseEntity<String> loginUser(
+            @RequestBody User user) {
+
+        if (user.getUsername() == null ||
+                user.getUsername().isBlank() ||
+                user.getPassword() == null ||
+                user.getPassword().isBlank()) {
+
+            return ResponseEntity.badRequest()
+                    .body("Username and password are required.");
+        }
+
+        User existingUser = userRepository
+                .findByUsername(user.getUsername())
+                .orElse(null);
+
+        if (existingUser == null ||
+                !passwordEncoder.matches(
+                        user.getPassword(),
+                        existingUser.getPassword())) {
+
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Invalid username or password.");
+        }
+
+        return ResponseEntity.ok("Login successful.");
+    }
 }
