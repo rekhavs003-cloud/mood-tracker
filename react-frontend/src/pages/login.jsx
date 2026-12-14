@@ -1,5 +1,6 @@
+
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 import "./Login.css";
 
@@ -26,61 +27,66 @@ function Login({ onLogin }) {
   }
 
   return (
-    <section className="login-page">
+      <section className="login-page">
 
-      <div className="login-container">
+        <div className="login-card">
 
-        <h1>Mood Tracker</h1>
+          <h1>Mood Tracker</h1>
 
-        <p>
-          Log in to continue to your mood journal.
-        </p>
+          <p>
+            Log in to continue to your mood journal.
+          </p>
 
-        <form onSubmit={handleLogin}>
+          <form onSubmit={handleLogin}>
 
-          <label htmlFor="username">
-            Username
-          </label>
+            <label htmlFor="username">
+              Username
+            </label>
 
-          <input
-            id="username"
-            type="text"
-            value={username}
-            onChange={(event) =>
-              setUsername(event.target.value)
-            }
-            placeholder="Enter your username"
-          />
+            <input
+                id="username"
+                type="text"
+                value={username}
+                onChange={(event) =>
+                    setUsername(event.target.value)
+                }
+                placeholder="Enter your username"
+            />
 
-          <label htmlFor="password">
-            Password
-          </label>
+            <label htmlFor="password">
+              Password
+            </label>
 
-          <input
-            id="password"
-            type="password"
-            value={password}
-            onChange={(event) =>
-              setPassword(event.target.value)
-            }
-            placeholder="Enter your password"
-          />
+            <input
+                id="password"
+                type="password"
+                value={password}
+                onChange={(event) =>
+                    setPassword(event.target.value)
+                }
+                placeholder="Enter your password"
+            />
 
-          {error && (
-            <p className="login-error">
-              {error}
-            </p>
-          )}
+            {error && (
+                <p className="form-error">
+                  {error}
+                </p>
+            )}
 
-          <button type="submit">
-            Log In
-          </button>
+            <button type="submit">
+              Log In
+            </button>
 
-        </form>
+          </form>
 
-      </div>
+          <p>
+            Don't have an account?{" "}
+            <Link to="/register">Create Account</Link>
+          </p>
 
-    </section>
+        </div>
+
+      </section>
   );
 }
 
