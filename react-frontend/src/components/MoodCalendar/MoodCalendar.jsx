@@ -1,3 +1,4 @@
+
 import React, { useState } from "react";
 import "./MoodCalendar.css";
 
@@ -12,74 +13,45 @@ const moodInfo = {
   Calm: { name: "Calm", emoji: "😐" }
 };
 
-function MoodCalendar({ moodEntries }) {
-  const [currentDate, setCurrentDate] = useState(
-    new Date()
-  );
+function MoodCalendar({ moodEntries = [] }) {
+  const [currentDate, setCurrentDate] = useState(new Date());
 
   const entries = moodEntries || [];
 
   const year = currentDate.getFullYear();
   const month = currentDate.getMonth();
 
-  const monthName = currentDate.toLocaleString(
-    "default",
-    {
-      month: "long"
-    }
-  );
+  const monthName = currentDate.toLocaleString("default", {
+    month: "long"
+  });
 
-  const firstDay = new Date(
-    year,
-    month,
-    1
-  ).getDay();
-
-  const daysInMonth = new Date(
-    year,
-    month + 1,
-    0
-  ).getDate();
+  const firstDay = new Date(year, month, 1).getDay();
+  const daysInMonth = new Date(year, month + 1, 0).getDate();
 
   function previousMonth() {
-    setCurrentDate(
-      new Date(year, month - 1, 1)
-    );
+    setCurrentDate(new Date(year, month - 1, 1));
   }
 
   function nextMonth() {
-    setCurrentDate(
-      new Date(year, month + 1, 1)
-    );
+    setCurrentDate(new Date(year, month + 1, 1));
   }
 
-  function getEntryForDay(day) {
-    const monthNumber = String(
-      month + 1
-    ).padStart(2, "0");
+  // Get all mood entries for a particular date.
+  function getEntriesForDay(day) {
+    const monthNumber = String(month + 1).padStart(2, "0");
+    const dayNumber = String(day).padStart(2, "0");
 
-    const dayNumber = String(day).padStart(
-      2,
-      "0"
-    );
+    const dateString = `${year}-${monthNumber}-${dayNumber}`;
 
-    const dateString =
-      `${year}-${monthNumber}-${dayNumber}`;
-
-    return entries.find(
-      (entry) =>
-        entry.date === dateString
+    return entries.filter(
+      (entry) => entry.date === dateString
     );
   }
 
   const calendarDays = [];
 
   // Empty spaces before the first day.
-  for (
-    let i = 0;
-    i < firstDay;
-    i++
-  ) {
+  for (let i = 0; i < firstDay; i++) {
     calendarDays.push(
       <div
         className="calendar-cell empty-cell"
@@ -89,17 +61,16 @@ function MoodCalendar({ moodEntries }) {
   }
 
   // Create calendar days.
-  for (
-    let day = 1;
-    day <= daysInMonth;
-    day++
-  ) {
-    const entry = getEntryForDay(day);
+  for (let day = 1; day <= daysInMonth; day++) {
+    const dayEntries = getEntriesForDay(day);
+
+    // Display only the latest mood entry.
+    const latestEntry = dayEntries[dayEntries.length - 1];
 
     calendarDays.push(
       <div
         className={`calendar-cell ${
-          entry ? "has-mood" : ""
+          latestEntry ? "has-mood" : ""
         }`}
         key={day}
       >
@@ -107,13 +78,17 @@ function MoodCalendar({ moodEntries }) {
           {day}
         </span>
 
-        {entry && (
+        {latestEntry && (
           <div className="mood-display">
-
-            <span className="mood-emoji">
-              {moodInfo[entry.mood]?.emoji}
+            <span
+              className="mood-emoji"
+              title={
+                moodInfo[latestEntry.mood]?.name ||
+                latestEntry.mood
+              }
+            >
+              {moodInfo[latestEntry.mood]?.emoji || "❓"}
             </span>
-
           </div>
         )}
       </div>
@@ -123,10 +98,7 @@ function MoodCalendar({ moodEntries }) {
   return (
     <section className="calendar-section">
 
-      {/* Calendar navigation */}
-
       <div className="calendar-navigation">
-
         <button onClick={previousMonth}>
           ← Previous
         </button>
@@ -138,14 +110,9 @@ function MoodCalendar({ moodEntries }) {
         <button onClick={nextMonth}>
           Next →
         </button>
-
       </div>
 
-
-      {/* Calendar */}
-
       <div className="calendar">
-
         <div className="weekday-row">
           <div>Sun</div>
           <div>Mon</div>
@@ -159,20 +126,14 @@ function MoodCalendar({ moodEntries }) {
         <div className="calendar-grid">
           {calendarDays}
         </div>
-
       </div>
 
-
-      {/* Mood legend */}
-
       <div className="mood-legend">
-
         <span>😊 Happy</span>
         <span>😢 Unhappy</span>
         <span>😠 Angry</span>
         <span>😰 Anxious/Stressed</span>
         <span>😐 Calm</span>
-
       </div>
 
     </section>
