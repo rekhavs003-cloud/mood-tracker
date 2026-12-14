@@ -10,216 +10,227 @@ import About from "./pages/About";
 import Journal from "./pages/Journal";
 import Calendar from "./pages/Calendar";
 import Login from "./pages/login";
+import CreateAccount from "./pages/CreateAccount";
 
 import {
-  getMoodEntries,
-  addMoodEntry as saveMoodEntry,
-  updateMoodEntry as saveUpdatedMoodEntry,
-  deleteMoodEntry as removeMoodEntry
+    getMoodEntries,
+    addMoodEntry as saveMoodEntry,
+    updateMoodEntry as saveUpdatedMoodEntry,
+    deleteMoodEntry as removeMoodEntry
 } from "./services/moodApi";
 
 import "./App.css";
 
 function App() {
-  const [moodEntries, setMoodEntries] = useState([]);
-  const [error, setError] = useState("");
+    const [moodEntries, setMoodEntries] = useState([]);
+    const [error, setError] = useState("");
 
-  const [loggedInUser, setLoggedInUser] = useState(
-    localStorage.getItem("loggedInUser") || ""
-  );
+    const [loggedInUser, setLoggedInUser] = useState(
+        localStorage.getItem("loggedInUser") || ""
+    );
 
-  // Load mood entries from the backend.
-  useEffect(() => {
-    async function loadMoodEntries() {
-      try {
-        const entries = await getMoodEntries();
-        setMoodEntries(entries);
-      } catch (error) {
-        setError("Could not load mood entries. Please check the backend.");
-      }
+    // Load mood entries from the backend.
+    useEffect(() => {
+        async function loadMoodEntries() {
+            try {
+                const entries = await getMoodEntries();
+                setMoodEntries(entries);
+            } catch (error) {
+                setError("Could not load mood entries. Please check the backend.");
+            }
+        }
+
+        loadMoodEntries();
+    }, []);
+
+    // Login
+    function handleLogin(username) {
+        localStorage.setItem("loggedInUser", username);
+        setLoggedInUser(username);
     }
 
-    loadMoodEntries();
-  }, []);
-
-  // Login
-  function handleLogin(username) {
-    localStorage.setItem("loggedInUser", username);
-    setLoggedInUser(username);
-  }
-
-  // Logout
-  function handleLogout() {
-    localStorage.removeItem("loggedInUser");
-    setLoggedInUser("");
-  }
-
-  // Add mood entry
-  async function addMoodEntry(newEntry) {
-    try {
-      setError("");
-
-      const savedEntry = await saveMoodEntry(newEntry);
-
-      setMoodEntries((currentEntries) => [
-        ...currentEntries,
-        savedEntry
-      ]);
-    } catch (error) {
-      setError("Could not save mood entry. Please try again.");
+    // Logout
+    function handleLogout() {
+        localStorage.removeItem("loggedInUser");
+        setLoggedInUser("");
     }
-  }
 
-  // Delete mood entry
-  async function deleteMoodEntry(id) {
-    try {
-      setError("");
+    // Add mood entry
+    async function addMoodEntry(newEntry) {
+        try {
+            setError("");
 
-      await removeMoodEntry(id);
+            const savedEntry = await saveMoodEntry(newEntry);
 
-      setMoodEntries((currentEntries) =>
-        currentEntries.filter((entry) => entry.id !== id)
-      );
-    } catch (error) {
-      setError("Could not delete mood entry. Please try again.");
+            setMoodEntries((currentEntries) => [
+                ...currentEntries,
+                savedEntry
+            ]);
+        } catch (error) {
+            setError("Could not save mood entry. Please try again.");
+        }
     }
-  }
 
-  // Update mood entry
-  async function updateMoodEntry(updatedEntry) {
-    try {
-      setError("");
+    // Delete mood entry
+    async function deleteMoodEntry(id) {
+        try {
+            setError("");
 
-      const savedEntry = await saveUpdatedMoodEntry(updatedEntry);
+            await removeMoodEntry(id);
 
-      setMoodEntries((currentEntries) =>
-        currentEntries.map((entry) =>
-          entry.id === savedEntry.id
-            ? savedEntry
-            : entry
-        )
-      );
-    } catch (error) {
-      setError("Could not update mood entry. Please try again.");
+            setMoodEntries((currentEntries) =>
+                currentEntries.filter((entry) => entry.id !== id)
+            );
+        } catch (error) {
+            setError("Could not delete mood entry. Please try again.");
+        }
     }
-  }
 
-  return (
-    <div className="app">
+    // Update mood entry
+    async function updateMoodEntry(updatedEntry) {
+        try {
+            setError("");
 
-      <Header
-        loggedInUser={loggedInUser}
-        onLogout={handleLogout}
-      />
+            const savedEntry = await saveUpdatedMoodEntry(updatedEntry);
 
-      <main>
+            setMoodEntries((currentEntries) =>
+                currentEntries.map((entry) =>
+                    entry.id === savedEntry.id
+                        ? savedEntry
+                        : entry
+                )
+            );
+        } catch (error) {
+            setError("Could not update mood entry. Please try again.");
+        }
+    }
 
-        {error && (
-          <p className="form-error">
-            {error}
-          </p>
-        )}
+    return (
+        <div className="app">
 
-        <Routes>
+            <Header
+                loggedInUser={loggedInUser}
+                onLogout={handleLogout}
+            />
 
-          {/* Main URL */}
-          <Route
-            path="/"
-            element={
-              loggedInUser ? (
-                <Navigate to="/home" replace />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
+            <main>
 
-          {/* Login */}
-          <Route
-            path="/login"
-            element={
-              loggedInUser ? (
-                <Navigate to="/home" replace />
-              ) : (
-                <Login onLogin={handleLogin} />
-              )
-            }
-          />
+                {error && (
+                    <p className="form-error">
+                        {error}
+                    </p>
+                )}
 
-          {/* Home */}
-          <Route
-            path="/home"
-            element={
-              loggedInUser ? (
-                <Home />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
+                <Routes>
 
-          {/* Journal */}
-          <Route
-            path="/journal"
-            element={
-              loggedInUser ? (
-                <Journal
-                  moodEntries={moodEntries}
-                  addMoodEntry={addMoodEntry}
-                  deleteMoodEntry={deleteMoodEntry}
-                  updateMoodEntry={updateMoodEntry}
-                />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
+                    {/* Main URL */}
+                    <Route
+                        path="/"
+                        element={
+                            loggedInUser ? (
+                                <Navigate to="/home" replace />
+                            ) : (
+                                <Navigate to="/login" replace />
+                            )
+                        }
+                    />
 
-          {/* Calendar */}
-          <Route
-            path="/calendar"
-            element={
-              loggedInUser ? (
-                <Calendar
-                  moodEntries={moodEntries}
-                />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
+                    {/* Login */}
+                    <Route
+                        path="/login"
+                        element={
+                            loggedInUser ? (
+                                <Navigate to="/home" replace />
+                            ) : (
+                                <Login onLogin={handleLogin} />
+                            )
+                        }
+                    />
 
-          {/* About */}
-          <Route
-            path="/about"
-            element={
-              loggedInUser ? (
-                <About />
-              ) : (
-                <Navigate to="/login" replace />
-              )
-            }
-          />
+                    {/* Create Account */}
+                    <Route
+                        path="/register"
+                        element={
+                            loggedInUser ? (
+                                <Navigate to="/home" replace />
+                            ) : (
+                                <CreateAccount />
+                            )
+                        }
+                    />
 
-          {/* Unknown URL */}
-          <Route
-            path="*"
-            element={
-              <Navigate
-                to={loggedInUser ? "/home" : "/login"}
-                replace
-              />
-            }
-          />
+                    {/* Home */}
+                    <Route
+                        path="/home"
+                        element={
+                            loggedInUser ? (
+                                <Home />
+                            ) : (
+                                <Navigate to="/login" replace />
+                            )
+                        }
+                    />
 
-        </Routes>
+                    {/* Journal */}
+                    <Route
+                        path="/journal"
+                        element={
+                            loggedInUser ? (
+                                <Journal
+                                    moodEntries={moodEntries}
+                                    addMoodEntry={addMoodEntry}
+                                    deleteMoodEntry={deleteMoodEntry}
+                                    updateMoodEntry={updateMoodEntry}
+                                />
+                            ) : (
+                                <Navigate to="/login" replace />
+                            )
+                        }
+                    />
 
-      </main>
+                    {/* Calendar */}
+                    <Route
+                        path="/calendar"
+                        element={
+                            loggedInUser ? (
+                                <Calendar moodEntries={moodEntries} />
+                            ) : (
+                                <Navigate to="/login" replace />
+                            )
+                        }
+                    />
 
-      <Footer />
+                    {/* About */}
+                    <Route
+                        path="/about"
+                        element={
+                            loggedInUser ? (
+                                <About />
+                            ) : (
+                                <Navigate to="/login" replace />
+                            )
+                        }
+                    />
 
-    </div>
-  );
+                    {/* Unknown URL */}
+                    <Route
+                        path="*"
+                        element={
+                            <Navigate
+                                to={loggedInUser ? "/home" : "/login"}
+                                replace
+                            />
+                        }
+                    />
+
+                </Routes>
+
+            </main>
+
+            <Footer />
+
+        </div>
+    );
 }
 
 export default App;
