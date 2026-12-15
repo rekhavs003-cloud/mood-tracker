@@ -1,27 +1,51 @@
 
+/* Login page background */
+
 .login-page {
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 70vh;
+  min-height: 75vh;
+  padding: 45px 20px;
+  box-sizing: border-box;
+  background-color: #fff0bd;
+  position: relative;
+  overflow: hidden;
 }
+
+/* Login card */
 
 .login-card {
   width: 100%;
   max-width: 450px;
+  padding: 35px 32px;
+  box-sizing: border-box;
   text-align: center;
+  background-color: #fffaf0;
+  border: 2px solid #e8bd55;
+  border-radius: 22px;
+  box-shadow: 0 8px 22px rgba(112, 79, 35, 0.12);
+  position: relative;
+  z-index: 1;
 }
+
+/* Heading */
 
 .login-card h1 {
-  color: #3f6f4f;
+  color: #713f25;
   font-size: clamp(1.8rem, 5vw, 2.5rem);
-  margin-bottom: 10px;
+  margin: 0 0 10px;
 }
 
+/* Description */
+
 .login-card p {
+  color: #79543b;
   margin-bottom: 25px;
-  color: #654b36;
+  line-height: 1.5;
 }
+
+/* Form */
 
 .login-card form {
   display: flex;
@@ -30,49 +54,83 @@
   gap: 10px;
 }
 
+/* Labels */
+
 .login-card label {
   font-weight: bold;
-  color: #476447;
+  color: #456444;
   margin-top: 8px;
 }
 
+/* Input fields */
+
 .login-card input {
-  padding: 12px;
-  border: 1px solid #c9b98e;
-  border-radius: 8px;
-  background-color: #fff8e9;
+  padding: 13px;
+  border: 1px solid #dfc98f;
+  border-radius: 9px;
+  background-color: #fffdf6;
   color: #654b36;
+  font-size: 15px;
+  transition: border-color 0.2s ease;
 }
 
 .login-card input:focus {
-  outline: 2px solid #e9b94f;
+  outline: none;
+  border: 2px solid #e6ae36;
 }
+
+/* Login button */
 
 .login-card button {
   margin-top: 15px;
-  padding: 12px;
+  padding: 13px;
   border: none;
-  border-radius: 8px;
-  background-color: #e97832;
+  border-radius: 9px;
+  background-color: #ed791f;
   color: white;
   font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .login-card button:hover {
-  background-color: #c95e24;
+  background-color: #d96518;
 }
+
+.login-card button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* Create Account link */
+
+.login-card a {
+  color: #477449;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.login-card a:hover {
+  color: #d96518;
+  text-decoration: underline;
+}
+
+/* Error message */
 
 .login-card .form-error {
   color: #a33a3a;
   margin: 5px 0;
 }
 
-/* Existing shared header colours kept unchanged */
-.header {
-  background-color: #315C43;
-  padding: 18px 0;
-}
+/* Mobile layout */
 
-.username {
-  color: #FFF9ED;
+@media (max-width: 650px) {
+  .login-page {
+    padding: 30px 15px;
+  }
+
+  .login-card {
+    padding: 28px 20px;
+  }
 }
