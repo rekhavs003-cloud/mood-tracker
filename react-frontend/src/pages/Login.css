@@ -1,51 +1,60 @@
 
-/* Login page background */
-
 .login-page {
+  position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
-  min-height: 75vh;
-  padding: 45px 20px;
-  box-sizing: border-box;
-  background-color: #fff0bd;
-  position: relative;
+  min-height: 70vh;
+  padding: 40px 20px;
+  background: #fff4d6;
   overflow: hidden;
 }
 
-/* Login card */
-
-.login-card {
-  width: 100%;
-  max-width: 450px;
-  padding: 35px 32px;
-  box-sizing: border-box;
-  text-align: center;
-  background-color: #fffaf0;
-  border: 2px solid #e8bd55;
-  border-radius: 22px;
-  box-shadow: 0 8px 22px rgba(112, 79, 35, 0.12);
-  position: relative;
-  z-index: 1;
+/* Soft decorative nature details */
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  width: 190px;
+  height: 190px;
+  border: 2px solid rgba(194, 143, 55, 0.25);
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-/* Heading */
+.login-page::before {
+  top: -100px;
+  left: -75px;
+}
+
+.login-page::after {
+  bottom: -110px;
+  right: -75px;
+}
+
+.login-card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  max-width: 450px;
+  padding: 38px;
+  text-align: center;
+  background: #fffaf0;
+  border: 1px solid #e8c77e;
+  border-radius: 18px;
+  box-shadow: 0 12px 30px rgba(104, 72, 35, 0.12);
+}
 
 .login-card h1 {
   color: #713f25;
   font-size: clamp(1.8rem, 5vw, 2.5rem);
-  margin: 0 0 10px;
+  margin-bottom: 10px;
 }
-
-/* Description */
 
 .login-card p {
-  color: #79543b;
+  color: #765b43;
   margin-bottom: 25px;
-  line-height: 1.5;
 }
-
-/* Form */
 
 .login-card form {
   display: flex;
@@ -54,32 +63,24 @@
   gap: 10px;
 }
 
-/* Labels */
-
 .login-card label {
   font-weight: bold;
   color: #456444;
   margin-top: 8px;
 }
 
-/* Input fields */
-
 .login-card input {
   padding: 13px;
-  border: 1px solid #dfc98f;
+  border: 1px solid #dfc995;
   border-radius: 9px;
-  background-color: #fffdf6;
-  color: #654b36;
-  font-size: 15px;
-  transition: border-color 0.2s ease;
+  background-color: #fffdf7;
+  color: #513c2d;
 }
 
 .login-card input:focus {
-  outline: none;
-  border: 2px solid #e6ae36;
+  outline: 2px solid #d99a39;
+  border-color: #d99a39;
 }
-
-/* Login button */
 
 .login-card button {
   margin-top: 15px;
@@ -89,114 +90,26 @@
   background-color: #ed791f;
   color: white;
   font-weight: bold;
-  font-size: 16px;
   cursor: pointer;
   transition: background-color 0.2s ease;
 }
 
 .login-card button:hover {
-  background-color: #d96518;
+  background-color: #ce6418;
 }
-
-.login-card button:disabled {
-  opacity: 0.7;
-  cursor: not-allowed;
-}
-
-/* Create Account link */
-
-.login-card a {
-  color: #477449;
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.login-card a:hover {
-  color: #d96518;
-  text-decoration: underline;
-}
-
-/* Error message */
 
 .login-card .form-error {
   color: #a33a3a;
   margin: 5px 0;
 }
 
-/* Mobile layout */
-
-@media (max-width: 650px) {
-  .login-page {
-    padding: 30px 15px;
-  }
-
-  .login-card {
-    padding: 28px 20px;
-  }
+.login-card a {
+  color: #47734b;
+  font-weight: bold;
+  text-decoration: none;
 }
 
-/* Elegant botanical corner decorations */
-
-.login-page::before,
-.login-page::after {
-  content: "";
-  position: absolute;
-  width: 150px;
-  height: 150px;
-  border: 2px solid rgba(218, 164, 54, 0.45);
-  border-radius: 50%;
-  pointer-events: none;
-}
-
-.login-page::before {
-  top: 25px;
-  left: 25px;
-  box-shadow:
-          12px 12px 0 -8px #66845b,
-          25px 25px 0 -18px #e9a33b;
-}
-
-.login-page::after {
-  bottom: 25px;
-  right: 25px;
-  box-shadow:
-          -12px -12px 0 -8px #66845b,
-          -25px -25px 0 -18px #e9a33b;
-}
-
-/* Fine golden corner details on the card */
-
-.login-card::before,
-.login-card::after {
-  content: "";
-  position: absolute;
-  width: 38px;
-  height: 38px;
-  pointer-events: none;
-}
-
-.login-card::before {
-  top: 10px;
-  left: 10px;
-  border-top: 2px solid #dcae48;
-  border-left: 2px solid #dcae48;
-  border-top-left-radius: 12px;
-}
-
-.login-card::after {
-  bottom: 10px;
-  right: 10px;
-  border-bottom: 2px solid #dcae48;
-  border-right: 2px solid #dcae48;
-  border-bottom-right-radius: 12px;
-}
-
-/* Keep decorations subtle on smaller screens */
-
-@media (max-width: 650px) {
-  .login-page::before,
-  .login-page::after {
-    width: 85px;
-    height: 85px;
-  }
+.login-card a:hover {
+  color: #d66d20;
+  text-decoration: underline;
 }
