@@ -1,3 +1,4 @@
+
 .login-page {
   display: flex;
   justify-content: center;
@@ -12,13 +13,14 @@
 }
 
 .login-card h1 {
-  color: #315c43;
+  color: #3f6f4f;
   font-size: clamp(1.8rem, 5vw, 2.5rem);
   margin-bottom: 10px;
 }
 
 .login-card p {
   margin-bottom: 25px;
+  color: #654b36;
 }
 
 .login-card form {
@@ -30,19 +32,20 @@
 
 .login-card label {
   font-weight: bold;
-  color: #304936;
+  color: #476447;
   margin-top: 8px;
 }
 
 .login-card input {
   padding: 12px;
-  border: 1px solid #b7c9b5;
+  border: 1px solid #c9b98e;
   border-radius: 8px;
-  background-color: #fffdf5;
+  background-color: #fff8e9;
+  color: #654b36;
 }
 
 .login-card input:focus {
-  outline: 2px solid #47795b;
+  outline: 2px solid #e9b94f;
 }
 
 .login-card button {
@@ -50,19 +53,21 @@
   padding: 12px;
   border: none;
   border-radius: 8px;
-  background-color: #47795b;
+  background-color: #e97832;
   color: white;
   font-weight: bold;
 }
 
 .login-card button:hover {
-  background-color: #315c43;
+  background-color: #c95e24;
 }
 
 .login-card .form-error {
   color: #a33a3a;
   margin: 5px 0;
 }
+
+/* Existing shared header colours kept unchanged */
 .header {
   background-color: #315C43;
   padding: 18px 0;
