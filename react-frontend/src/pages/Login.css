@@ -87,7 +87,7 @@
   padding: 13px;
   border: none;
   border-radius: 9px;
-  background-color: #ed791f;
+  background-color: #5f8f63;
   color: white;
   font-weight: bold;
   cursor: pointer;
@@ -95,7 +95,7 @@
 }
 
 .login-card button:hover {
-  background-color: #ce6418;
+  background-color: #4d7c54;
 }
 
 .login-card .form-error {
