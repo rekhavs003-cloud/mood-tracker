@@ -1,3 +1,4 @@
+
 /* ================================
    Weekly Mood Report
 ================================ */
@@ -10,10 +11,7 @@
   box-sizing: border-box;
 }
 
-
-/* ================================
-   Report Heading
-================================ */
+/* Report Heading */
 
 .report-heading {
   text-align: center;
@@ -32,10 +30,7 @@
   font-size: 16px;
 }
 
-
-/* ================================
-   Week Filter
-================================ */
+/* Week Filter */
 
 .week-filter {
   display: flex;
@@ -54,16 +49,12 @@
 .week-filter select {
   width: 210px;
   padding: 11px 14px;
-
   font-size: 16px;
   font-weight: 600;
-
   color: #3f6f4f;
   background-color: #fffdf4;
-
   border: 2px solid #8baa86;
   border-radius: 9px;
-
   cursor: pointer;
 }
 
@@ -71,148 +62,115 @@
   outline: 2px solid #5f805f;
 }
 
-
 /* ================================
-   Bar Chart
+   Mood Trend Line Graph
 ================================ */
 
 .mood-chart {
   width: 100%;
   min-height: 390px;
-
-  padding: 30px 25px 20px;
+  padding: 30px 25px 25px;
   box-sizing: border-box;
-
-  /* Cream chart background */
   background-color: #f5eedc;
-
   border: 1px solid #ded5bd;
   border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(90, 80, 50, 0.08);
 }
 
-
-/* Chart area */
-
-.chart-bars {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-around;
-
-  gap: 25px;
-
-  height: 320px;
-
-  padding: 0 20px;
-
-  border-bottom: 3px solid #6f936f;
-}
-
-
-/* Individual column */
-
-.chart-column {
-  flex: 1;
-  max-width: 120px;
-
-  height: 100%;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-
-/* Bar area */
-
-.bar-area {
-  width: 100%;
-  height: 255px;
-
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-
-/* Number above bar */
-
-.bar-number {
-  margin-bottom: 7px;
-
-  font-size: 20px;
-  font-weight: 700;
-
-  color: #3f6f4f;
-}
-
-
-/* Bar */
-
-.mood-bar {
-  width: 70px;
-
-  min-height: 0;
-
-  border-radius: 10px 10px 0 0;
-
-  transition: height 0.4s ease;
-}
-
-
-/* ================================
-   Green Mood Colors
-================================ */
-
-.mood-bar.happy {
-  background-color: #78a85a;
-}
-
-.mood-bar.unhappy {
-  background-color: #8fa99a;
-}
-
-.mood-bar.angry {
-  background-color: #83a66f;
-}
-
-/* Anxious is now green instead of purple */
-
-.mood-bar.anxious {
-  background-color: #6f9875;
-}
-
-.mood-bar.calm {
-  background-color: #5f9b82;
-}
-
-
-/* ================================
-   Chart Labels
-================================ */
-
-.chart-label {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-
+.mood-chart h3 {
+  margin: 0 0 8px;
   text-align: center;
-
-  margin-top: 14px;
-}
-
-.chart-emoji {
-  font-size: 27px;
-  margin-bottom: 5px;
-}
-
-.chart-mood-name {
-  font-size: 14px;
-  font-weight: 600;
   color: #3f6f4f;
+  font-size: 23px;
 }
 
+.chart-description {
+  margin: 0 0 20px;
+  text-align: center;
+  color: #71816c;
+  font-size: 15px;
+}
+
+.trend-chart {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.trend-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 420px;
+  height: auto;
+}
+
+/* Graph grid lines */
+
+.chart-grid-line {
+  stroke: #d8d0ba;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+
+/* Axis labels */
+
+.chart-axis-label {
+  fill: #58745b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart-day-label {
+  fill: #3f6f4f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Mood trend line */
+
+.mood-trend-line {
+  stroke: #e59a36;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(150, 100, 30, 0.15));
+}
+
+/* Mood points */
+
+.mood-trend-point {
+  fill: #f2b84b;
+  stroke: #fffdf4;
+  stroke-width: 3;
+  transition: r 0.2s ease;
+}
+
+.mood-trend-point:hover {
+  r: 10;
+}
+
+.mood-point-label {
+  font-size: 17px;
+}
+
+/* Mood scale */
+
+.mood-scale {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+  color: #526b52;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.no-mood-data {
+  padding: 45px 10px;
+  text-align: center;
+  color: #658064;
+  font-size: 17px;
+}
 
 /* ================================
    Weekly Note
@@ -221,39 +179,48 @@
 .weekly-note {
   margin-top: 28px;
   padding: 26px 30px;
-
   background-color: #e5efe1;
-
   border: 1px solid #c4d7bd;
   border-left: 6px solid #6f936f;
-
   border-radius: 15px;
 }
 
 .weekly-note h3 {
   margin: 0 0 12px;
-
   font-size: 23px;
-
   color: #3f6f4f;
 }
 
 .weekly-note p {
   margin: 0;
-
   font-size: 17px;
   line-height: 1.7;
-
   color: #47604d;
 }
 
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 768px) {
+  .weekly-report {
+    padding: 20px 15px;
+  }
+
+  .mood-chart {
+    padding: 25px 15px 20px;
+  }
+
+  .mood-scale {
+    gap: 10px;
+  }
+}
 
 /* ================================
    Mobile
 ================================ */
 
 @media (max-width: 650px) {
-
   .weekly-report {
     padding: 20px 10px;
   }
@@ -264,6 +231,7 @@
 
   .week-filter {
     gap: 10px;
+    flex-wrap: wrap;
   }
 
   .week-filter label {
@@ -276,24 +244,19 @@
   }
 
   .mood-chart {
-    padding: 25px 10px 15px;
+    padding: 22px 10px 15px;
   }
 
-  .chart-bars {
-    gap: 8px;
-    padding: 0 5px;
+  .mood-chart h3 {
+    font-size: 20px;
   }
 
-  .mood-bar {
-    width: 42px;
+  .chart-description {
+    font-size: 13px;
   }
 
-  .chart-mood-name {
+  .mood-scale {
     font-size: 11px;
-  }
-
-  .chart-emoji {
-    font-size: 21px;
   }
 
   .weekly-note {
