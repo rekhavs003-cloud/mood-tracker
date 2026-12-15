@@ -134,3 +134,69 @@
     padding: 28px 20px;
   }
 }
+
+/* Elegant botanical corner decorations */
+
+.login-page::before,
+.login-page::after {
+  content: "";
+  position: absolute;
+  width: 150px;
+  height: 150px;
+  border: 2px solid rgba(218, 164, 54, 0.45);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.login-page::before {
+  top: 25px;
+  left: 25px;
+  box-shadow:
+          12px 12px 0 -8px #66845b,
+          25px 25px 0 -18px #e9a33b;
+}
+
+.login-page::after {
+  bottom: 25px;
+  right: 25px;
+  box-shadow:
+          -12px -12px 0 -8px #66845b,
+          -25px -25px 0 -18px #e9a33b;
+}
+
+/* Fine golden corner details on the card */
+
+.login-card::before,
+.login-card::after {
+  content: "";
+  position: absolute;
+  width: 38px;
+  height: 38px;
+  pointer-events: none;
+}
+
+.login-card::before {
+  top: 10px;
+  left: 10px;
+  border-top: 2px solid #dcae48;
+  border-left: 2px solid #dcae48;
+  border-top-left-radius: 12px;
+}
+
+.login-card::after {
+  bottom: 10px;
+  right: 10px;
+  border-bottom: 2px solid #dcae48;
+  border-right: 2px solid #dcae48;
+  border-bottom-right-radius: 12px;
+}
+
+/* Keep decorations subtle on smaller screens */
+
+@media (max-width: 650px) {
+  .login-page::before,
+  .login-page::after {
+    width: 85px;
+    height: 85px;
+  }
+}
