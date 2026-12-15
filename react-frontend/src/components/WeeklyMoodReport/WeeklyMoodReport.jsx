@@ -119,6 +119,7 @@ function WeeklyMoodReport({ moodEntries = [] }) {
   });
 
   // Graph coordinates
+  // Extra space at the top keeps emojis fully visible
   const chartPoints = weekDays
       .map((day, index) => {
         if (day.score === null) {
@@ -128,7 +129,7 @@ function WeeklyMoodReport({ moodEntries = [] }) {
         return {
           ...day,
           x: 55 + index * 100,
-          y: 165 - ((day.score - 1) / 4) * 140
+          y: 175 - ((day.score - 1) / 4) * 120
         };
       })
       .filter(Boolean);
@@ -136,11 +137,6 @@ function WeeklyMoodReport({ moodEntries = [] }) {
   const linePoints = chartPoints
       .map((point) => `${point.x},${point.y}`)
       .join(" ");
-
-  const largestCount = Math.max(
-      ...Object.values(moodCounts),
-      1
-  );
 
   function getWeeklyNote() {
     const happyDays = moodCounts.Happy;
@@ -211,9 +207,10 @@ function WeeklyMoodReport({ moodEntries = [] }) {
                       role="img"
                       aria-label="Weekly mood trend line graph"
                   >
+
                     {/* Horizontal grid lines and mood levels */}
                     {[1, 2, 3, 4, 5].map((level) => {
-                      const y = 165 - ((level - 1) / 4) * 140;
+                      const y = 175 - ((level - 1) / 4) * 120;
 
                       return (
                           <g key={level}>
@@ -246,7 +243,7 @@ function WeeklyMoodReport({ moodEntries = [] }) {
                         />
                     )}
 
-                    {/* Mood points */}
+                    {/* Mood points and emojis */}
                     {chartPoints.map((point) => (
                         <g key={point.dateKey}>
                           <circle
@@ -258,15 +255,17 @@ function WeeklyMoodReport({ moodEntries = [] }) {
 
                           <text
                               x={point.x}
-                              y={point.y - 13}
+                              y={point.y - 22}
                               className="mood-point-label"
                               textAnchor="middle"
                           >
-                            {moods.find(
-                                (mood) =>
-                                    moodScores[mood.name] ===
-                                    Math.round(point.score)
-                            )?.emoji}
+                            {
+                              moods.find(
+                                  (mood) =>
+                                      moodScores[mood.name] ===
+                                      Math.round(point.score)
+                              )?.emoji
+                            }
                           </text>
                         </g>
                     ))}
@@ -283,6 +282,7 @@ function WeeklyMoodReport({ moodEntries = [] }) {
                           {day.label}
                         </text>
                     ))}
+
                   </svg>
                 </div>
 
