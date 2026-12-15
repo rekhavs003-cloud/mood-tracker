@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
 import "./Header.css";
 
 function Header({ loggedInUser, onLogout }) {
@@ -14,53 +14,46 @@ function Header({ loggedInUser, onLogout }) {
   }
 
   return (
-    <header className="header">
-      <div className="header-container">
+      <header className="header">
+        <div className="header-container">
+          <Link to="/home" className="logo">
+            🌿 Mood Tracker
+          </Link>
 
-        <Link to="/home" className="logo">
-          🌿 Mood Tracker
-        </Link>
+          <nav className="navigation" aria-label="Main navigation">
+            <NavLink to="/home" end>Home</NavLink>
+            <NavLink to="/journal">Journal</NavLink>
+            <NavLink to="/calendar">Mood Tracker</NavLink>
+            <NavLink to="/about">About</NavLink>
+          </nav>
 
-        <nav
-          className="navigation"
-          aria-label="Main navigation"
-        >
-          <Link to="/home">Home</Link>
-          <Link to="/journal">Journal</Link>
-          <Link to="/calendar">Mood Tracker</Link>
-          <Link to="/about">About</Link>
-        </nav>
-
-        {loggedInUser && (
-          <div className="profile-container">
-
-            <button
-              type="button"
-              className="profile-button"
-              onClick={() => setShowMenu((current) => !current)}
-              aria-expanded={showMenu}
-            >
-              <span>👤 {loggedInUser}</span>
-              <span className="profile-arrow">▼</span>
-            </button>
-
-            {showMenu && (
-              <div className="profile-dropdown">
+          {loggedInUser && (
+              <div className="profile-container">
                 <button
-                  type="button"
-                  className="logout-button"
-                  onClick={handleLogout}
+                    type="button"
+                    className="profile-button"
+                    onClick={() => setShowMenu((current) => !current)}
+                    aria-expanded={showMenu}
                 >
-                  Logout
+                  <span>👤 {loggedInUser}</span>
+                  <span className="profile-arrow">▼</span>
                 </button>
+
+                {showMenu && (
+                    <div className="profile-dropdown">
+                      <button
+                          type="button"
+                          className="logout-button"
+                          onClick={handleLogout}
+                      >
+                        Logout
+                      </button>
+                    </div>
+                )}
               </div>
-            )}
-
-          </div>
-        )}
-
-      </div>
-    </header>
+          )}
+        </div>
+      </header>
   );
 }
 

@@ -11,6 +11,7 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 20px;
 }
 
 .logo {
@@ -18,19 +19,21 @@
   font-size: 24px;
   font-weight: bold;
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .navigation {
   display: flex;
-  gap: 20px;
+  align-items: center;
+  gap: 12px;
 }
 
 .navigation a {
   color: #fffdf5;
-  padding: 8px 12px;
-  border-radius: 8px;
+  padding: 9px 14px;
+  border-radius: 20px;
   text-decoration: none;
-  transition: background-color 0.3s ease;
+  transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .navigation a:hover {
@@ -38,15 +41,26 @@
   text-decoration: none;
 }
 
-@media (max-width: 600px) {
+.navigation a.active {
+  background-color: #f2d58a;
+  color: #315c43;
+  font-weight: 600;
+}
+
+@media (max-width: 700px) {
   .header-container {
     flex-direction: column;
-    gap: 15px;
+    gap: 14px;
   }
 
   .navigation {
-    gap: 8px;
+    gap: 6px;
     flex-wrap: wrap;
     justify-content: center;
+  }
+
+  .navigation a {
+    padding: 8px 11px;
+    font-size: 14px;
   }
 }
