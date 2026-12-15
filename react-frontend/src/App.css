@@ -1,0 +1,474 @@
+/* =================================
+   Global App Styles
+================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background-color: #f7f5e9;
+  color: #1f3324;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+/* =================================
+   Main App
+================================= */
+
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+}
+
+/* =================================
+   Home Page
+================================= */
+
+.home-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 45px 25px;
+  text-align: center;
+}
+
+.home-page h1 {
+  margin: 0 0 15px;
+  color: #315c43;
+
+  /* Responsive font size using clamp */
+  font-size: clamp(28px, 4vw, 34px);
+}
+
+.home-page p {
+  max-width: 700px;
+  margin: 10px auto;
+  color: #506653;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.home-message {
+  font-style: italic;
+  color: #3f6048;
+}
+
+/* =================================
+   Home Buttons
+================================= */
+
+.home-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+  flex-wrap: wrap;
+}
+
+.home-buttons a {
+  text-decoration: none;
+}
+
+.home-buttons button {
+  padding: 11px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #5f8f63;
+  color: white;
+  font-size: 15px;
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+.home-buttons button:hover {
+  background-color: #4d7c54;
+  transform: translateY(-2px);
+}
+
+/* =================================
+   Home Page Flower Animation
+================================= */
+
+.clover-animation {
+  position: relative;
+  width: 70px;
+  height: 75px;
+  margin: 0 auto 15px;
+}
+
+/* =================================
+   Flower
+================================= */
+
+.clover {
+  position: absolute;
+  width: 46px;
+  height: 46px;
+  left: 50%;
+  top: 3px;
+  transform: translateX(-50%) scale(0.2);
+  animation: clover-grow 4s ease-in-out infinite;
+}
+
+/* Individual leaves */
+
+.leaf {
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  background-color: #6fa66f;
+  border-radius: 60% 40% 60% 40%;
+}
+
+/* Top-left leaf */
+
+.leaf-one {
+  left: 3px;
+  top: 3px;
+  transform: rotate(45deg);
+}
+
+/* Top-right leaf */
+
+.leaf-two {
+  right: 3px;
+  top: 3px;
+  transform: rotate(135deg);
+}
+
+/* Bottom-left leaf */
+
+.leaf-three {
+  left: 3px;
+  bottom: 3px;
+  transform: rotate(-45deg);
+}
+
+/* Bottom-right leaf */
+
+.leaf-four {
+  right: 3px;
+  bottom: 3px;
+  transform: rotate(225deg);
+}
+
+/* Clover center */
+
+.clover-center {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background-color: #dfe6b5;
+  border-radius: 50%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 2;
+}
+
+/* =================================
+   Flower Animation
+================================= */
+
+@keyframes clover-grow {
+
+  /* Start small and invisible */
+
+  0% {
+    transform: translateX(-50%) scale(0.2);
+    opacity: 0;
+  }
+
+  /* Flower starts growing */
+
+  20% {
+    transform: translateX(-50%) scale(0.65);
+    opacity: 0.7;
+  }
+
+  /* Flower fully appears */
+
+  40% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+
+  /* Small gentle raise/grow */
+
+  55% {
+    transform: translateX(-50%) scale(1.08);
+    opacity: 1;
+  }
+
+  /* Comes back to normal size */
+
+  70% {
+    transform: translateX(-50%) scale(1);
+    opacity: 1;
+  }
+
+  /* Starts disappearing */
+
+  85% {
+    transform: translateX(-50%) scale(0.8);
+    opacity: 0.7;
+  }
+
+  /* Completely disappears */
+
+  100% {
+    transform: translateX(-50%) scale(0.2);
+    opacity: 0;
+  }
+}
+
+/* =================================
+   Journal Page Layout
+================================= */
+
+.journal-page {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 25px;
+}
+
+/* Journal page heading */
+
+.journal-page > h1 {
+  margin: 0 0 8px;
+  text-align: center;
+  color: #1b3323;
+  font-size: 30px;
+}
+
+.journal-introduction {
+  margin: 0 0 30px;
+  text-align: center;
+  color: #1f4923;
+  font-size: 17px;
+}
+
+/* =================================
+   Today's Mood + Calendar
+================================= */
+
+.journal-top-section {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+  align-items: stretch;
+}
+
+/* Left side */
+
+.journal-mood-section {
+  width: 100%;
+}
+
+/* Right side */
+
+.journal-calendar-section {
+  width: 100%;
+  background-color: #fffdf4;
+  border: 1px solid #dfe5dc;
+  border-radius: 14px;
+}
+
+/* =================================
+   Saved Journal Entries
+================================= */
+
+.journal-entries-section {
+  width: 100%;
+  margin-top: 30px;
+}
+
+/* =================================
+   General Links
+================================= */
+
+a {
+  color: inherit;
+}
+
+/* =================================
+   About Page
+================================= */
+
+.about-page {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 40px 25px;
+}
+
+.about-page h1 {
+  text-align: center;
+  color: #315c43;
+  margin-bottom: 20px;
+}
+
+.about-page p {
+  color: #506653;
+  line-height: 1.7;
+}
+
+.about-page h2 {
+  color: #315c43;
+}
+
+.about-page ul {
+  padding-left: 25px;
+  color: #506653;
+}
+
+.about-page li {
+  margin-bottom: 8px;
+}
+
+/* =================================
+   Login Page
+================================= */
+
+.login-page {
+  min-height: 70vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 20px;
+}
+
+.login-container {
+  width: 100%;
+  max-width: 430px;
+  padding: 30px;
+  background-color: #fffdf5;
+  border-radius: 15px;
+  box-shadow: 0 4px 15px rgba(50, 80, 55, 0.1);
+}
+
+.login-container h1 {
+  text-align: center;
+  color: #315c43;
+  margin-top: 0;
+}
+
+.login-container > p {
+  text-align: center;
+  color: #5d725f;
+}
+
+.login-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.login-container label {
+  font-weight: bold;
+  color: #315c43;
+  margin-top: 8px;
+}
+
+.login-container input {
+  padding: 11px;
+  border: 1px solid #b8c9a9;
+  border-radius: 8px;
+  background-color: #faf8eb;
+}
+
+.login-container input:focus {
+  outline: 2px solid #6d9b7a;
+}
+
+.login-container button {
+  margin-top: 10px;
+  padding: 11px;
+  border: none;
+  border-radius: 8px;
+  background-color: #5f8f63;
+  color: white;
+  font-size: 15px;
+}
+
+.login-container button:hover {
+  background-color: #4d7c54;
+}
+
+.login-error {
+  color: #9b3c3c;
+  background-color: #f8dede;
+  padding: 9px;
+  border-radius: 7px;
+}
+
+/* =================================
+   Responsive Layout
+================================= */
+
+/* Breakpoint 1 */
+
+@media (max-width: 800px) {
+
+  .journal-page {
+    padding: 15px;
+  }
+
+  .journal-top-section {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .home-page {
+    padding: 35px 15px;
+  }
+
+  .home-page p {
+    font-size: 16px;
+  }
+}
+
+/* Breakpoint 2 */
+
+@media (max-width: 500px) {
+
+  .home-buttons {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .home-buttons button {
+    width: 200px;
+  }
+
+  .login-container {
+    padding: 22px;
+  }
+
+  .about-page {
+    padding: 30px 18px;
+  }
+
+  .journal-page {
+    padding: 12px;
+  }
+}

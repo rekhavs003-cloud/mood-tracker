@@ -1,0 +1,273 @@
+
+/* ================================
+   Weekly Mood Report
+================================ */
+
+.weekly-report {
+  width: 100%;
+  max-width: 900px;
+  margin: 30px auto;
+  padding: 25px;
+  box-sizing: border-box;
+}
+
+/* Report Heading */
+
+.report-heading {
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+.report-heading h2 {
+  margin: 0 0 6px;
+  color: #3f6f4f;
+  font-size: 28px;
+}
+
+.report-heading p {
+  margin: 0;
+  color: #5d725f;
+  font-size: 16px;
+}
+
+/* Week Filter */
+
+.week-filter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 25px;
+}
+
+.week-filter label {
+  font-size: 20px;
+  font-weight: 700;
+  color: #3f6f4f;
+}
+
+.week-filter select {
+  width: 210px;
+  padding: 11px 14px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #3f6f4f;
+  background-color: #fffdf4;
+  border: 2px solid #8baa86;
+  border-radius: 9px;
+  cursor: pointer;
+}
+
+.week-filter select:focus {
+  outline: 2px solid #5f805f;
+}
+
+/* ================================
+   Mood Trend Line Graph
+================================ */
+
+.mood-chart {
+  width: 100%;
+  min-height: 390px;
+  padding: 30px 25px 25px;
+  box-sizing: border-box;
+  background-color: #f5eedc;
+  border: 1px solid #ded5bd;
+  border-radius: 18px;
+  box-shadow: 0 4px 12px rgba(90, 80, 50, 0.08);
+}
+
+.mood-chart h3 {
+  margin: 0 0 8px;
+  text-align: center;
+  color: #3f6f4f;
+  font-size: 23px;
+}
+
+.chart-description {
+  margin: 0 0 20px;
+  text-align: center;
+  color: #71816c;
+  font-size: 15px;
+}
+
+.trend-chart {
+  width: 100%;
+  overflow-x: auto;
+}
+
+.trend-chart svg {
+  display: block;
+  width: 100%;
+  min-width: 420px;
+  height: auto;
+}
+
+/* Graph grid lines */
+
+.chart-grid-line {
+  stroke: #d8d0ba;
+  stroke-width: 1.2;
+  stroke-dasharray: 5 5;
+}
+
+/* Axis labels */
+
+.chart-axis-label {
+  fill: #58745b;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.chart-day-label {
+  fill: #3f6f4f;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Mood trend line */
+
+.mood-trend-line {
+  stroke: #e59a36;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 2px 2px rgba(150, 100, 30, 0.15));
+}
+
+/* Mood points */
+
+.mood-trend-point {
+  fill: #f2b84b;
+  stroke: #fffdf4;
+  stroke-width: 3;
+  transition: r 0.2s ease;
+}
+
+.mood-trend-point:hover {
+  r: 10;
+}
+
+.mood-point-label {
+  font-size: 17px;
+}
+
+/* Mood scale */
+
+.mood-scale {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin-top: 12px;
+  color: #526b52;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.no-mood-data {
+  padding: 45px 10px;
+  text-align: center;
+  color: #658064;
+  font-size: 17px;
+}
+
+/* ================================
+   Weekly Note
+================================ */
+
+.weekly-note {
+  margin-top: 28px;
+  padding: 26px 30px;
+  background-color: #e5efe1;
+  border: 1px solid #c4d7bd;
+  border-left: 6px solid #6f936f;
+  border-radius: 15px;
+}
+
+.weekly-note h3 {
+  margin: 0 0 12px;
+  font-size: 23px;
+  color: #3f6f4f;
+}
+
+.weekly-note p {
+  margin: 0;
+  font-size: 17px;
+  line-height: 1.7;
+  color: #47604d;
+}
+
+/* ================================
+   Tablet
+================================ */
+
+@media (max-width: 768px) {
+  .weekly-report {
+    padding: 20px 15px;
+  }
+
+  .mood-chart {
+    padding: 25px 15px 20px;
+  }
+
+  .mood-scale {
+    gap: 10px;
+  }
+}
+
+/* ================================
+   Mobile
+================================ */
+
+@media (max-width: 650px) {
+  .weekly-report {
+    padding: 20px 10px;
+  }
+
+  .report-heading h2 {
+    font-size: 24px;
+  }
+
+  .week-filter {
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .week-filter label {
+    font-size: 18px;
+  }
+
+  .week-filter select {
+    width: 190px;
+    font-size: 15px;
+  }
+
+  .mood-chart {
+    padding: 22px 10px 15px;
+  }
+
+  .mood-chart h3 {
+    font-size: 20px;
+  }
+
+  .chart-description {
+    font-size: 13px;
+  }
+
+  .mood-scale {
+    font-size: 11px;
+  }
+
+  .weekly-note {
+    padding: 20px;
+  }
+
+  .weekly-note h3 {
+    font-size: 20px;
+  }
+
+  .weekly-note p {
+    font-size: 16px;
+  }
+}

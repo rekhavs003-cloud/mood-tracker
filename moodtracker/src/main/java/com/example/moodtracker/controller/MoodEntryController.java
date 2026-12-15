@@ -37,6 +37,7 @@ public class MoodEntryController {
                                 @RequestBody MoodEntry updatedMood) {
         return moodEntryRepository.findById(id).map(mood -> {
             mood.setMood(updatedMood.getMood());
+            mood.setEnergyLevel(updatedMood.getEnergyLevel());
             mood.setNote(updatedMood.getNote());
             mood.setDate(updatedMood.getDate());
             return moodEntryRepository.save(mood);
